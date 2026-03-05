@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Python Cheatsheet — basics, strings, lists, loops, functions, and more. By Manas Gupta.">
+  <meta name="keywords" content="python cheatsheet, python reference, python basics, python syntax">
+  <title>Python Cheatsheet — CodeByM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f3; --surface: #fff; --border: #e8e5e0;
+      --accent: #ff6b35; --accent-light: #fff3ee;
+      --text-primary: #1a1816; --text-secondary: #6b6560; --text-muted: #9e9892;
+      --code-bg: #1e1e2e; --code-text: #cdd6f4;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; }
+
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--text-primary); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 4px; align-items: center; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 12px; border-radius: 8px; transition: background 0.2s, color 0.2s; }
+    .nav-links a:hover { background: var(--bg); color: var(--text-primary); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; display: block; }
+
+    .layout { max-width: 1100px; margin: 0 auto; padding: 40px 20px 60px; display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
+    .sidebar { position: sticky; top: 80px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .sidebar h4 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 12px; }
+    .sidebar nav a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; padding: 5px 8px; border-radius: 7px; transition: background 0.15s, color 0.15s; }
+    .sidebar nav a:hover { background: var(--accent-light); color: var(--accent); }
+
+    .content { min-width: 0; }
+    .cheat-header { margin-bottom: 32px; }
+    .cheat-header h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -0.8px; margin-bottom: 8px; }
+    .cheat-header p { color: var(--text-secondary); }
+    .lang-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-light); color: var(--accent); font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; margin-bottom: 12px; }
+
+    .section { margin-bottom: 40px; scroll-margin-top: 80px; }
+    .section h2 { font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 700; padding-bottom: 10px; border-bottom: 1.5px solid var(--border); margin-bottom: 4px; }
+    .section > p { color: var(--text-secondary); font-size: 0.9rem; margin: 8px 0 14px; }
+
+    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .item { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color 0.2s; }
+    .item:hover { border-color: var(--accent); }
+    .item-header { padding: 10px 14px 0; }
+    .item-header h3 { font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); }
+    .item-header p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    pre { background: var(--code-bg); color: var(--code-text); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.6; padding: 12px 14px; margin-top: 8px; overflow-x: auto; border-radius: 0 0 8px 8px; }
+    .kw { color: #cba6f7; }
+    .fn { color: #89dceb; }
+    .str { color: #a6e3a1; }
+    .num { color: #fab387; }
+    .comment { color: #6c7086; font-style: italic; }
+    .copy-btn { float: right; background: rgba(255,255,255,0.08); border: none; color: #585b70; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-family: inherit; transition: background 0.2s, color 0.2s; }
+    .copy-btn:hover { background: rgba(255,255,255,0.15); color: var(--code-text); }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); }
+    .footer-inner { max-width: 960px; margin: 0 auto; padding: 24px 20px; }
+    .footer-inner p { color: var(--text-secondary); font-size: 0.88rem; }
+    .footer-inner strong { color: var(--text-primary); }
+
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; gap: 4px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="indexByM.html" class="nav-logo">Code<span>ByM</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="blog.html">← Blog</a>
+        <a href="Video_TotutorialsByM.html">Tutorials</a>
+        <a href="Contact_me_ByM.html">Contact</a>
+      </div>
+      <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h4>Contents</h4>
+      <nav>
+        <a href="#basics">Basics</a>
+        <a href="#variables">Variables</a>
+        <a href="#strings">Strings</a>
+        <a href="#lists">Lists</a>
+        <a href="#dicts">Dictionaries</a>
+        <a href="#conditionals">Conditionals</a>
+        <a href="#loops">Loops</a>
+        <a href="#functions">Functions</a>
+        <a href="#classes">Classes</a>
+        <a href="#exceptions">Exceptions</a>
+        <a href="#files">File I/O</a>
+        <a href="#modules">Modules</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <div class="cheat-header">
+        <div class="lang-badge">🐍 Python</div>
+        <h1>Python Cheatsheet</h1>
+        <p>A quick-reference guide for Python syntax, data structures, and built-ins.</p>
+      </div>
+
+      <div class="section" id="basics">
+        <h2>Basics</h2>
+        <p>Core syntax and built-in functions.</p>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Output &amp; Input</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="fn">print</span>(<span class="str">"Hello, World!"</span>)
+name = <span class="fn">input</span>(<span class="str">"Your name: "</span>)
+<span class="fn">print</span>(<span class="str">f"Hi, {name}!"</span>)</pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>Comments</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="comment"># Single line comment</span>
+
+<span class="str">"""
+Multi-line
+docstring / comment
+"""</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="variables">
+        <h2>Variables &amp; Data Types</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Types</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">x = <span class="num">42</span>          <span class="comment"># int</span>
+pi = <span class="num">3.14</span>       <span class="comment"># float</span>
+name = <span class="str">"Manas"</span>  <span class="comment"># str</span>
+flag = <span class="kw">True</span>     <span class="comment"># bool</span>
+nothing = <span class="kw">None</span>  <span class="comment"># NoneType</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>Type Conversion</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="fn">int</span>(<span class="str">"42"</span>)     <span class="comment"># → 42</span>
+<span class="fn">float</span>(<span class="str">"3.14"</span>) <span class="comment"># → 3.14</span>
+<span class="fn">str</span>(<span class="num">100</span>)      <span class="comment"># → "100"</span>
+<span class="fn">bool</span>(<span class="num">0</span>)       <span class="comment"># → False</span>
+<span class="fn">list</span>(<span class="str">"abc"</span>)   <span class="comment"># → ['a','b','c']</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="strings">
+        <h2>Strings</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>String Methods</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">s = <span class="str">"hello world"</span>
+s.<span class="fn">upper</span>()        <span class="comment"># "HELLO WORLD"</span>
+s.<span class="fn">capitalize</span>()   <span class="comment"># "Hello world"</span>
+s.<span class="fn">replace</span>(<span class="str">"l"</span>,<span class="str">"r"</span>) <span class="comment"># "herro worrd"</span>
+s.<span class="fn">split</span>(<span class="str">" "</span>)      <span class="comment"># ["hello","world"]</span>
+s.<span class="fn">strip</span>()        <span class="comment"># removes whitespace</span>
+s.<span class="fn">startswith</span>(<span class="str">"h"</span>) <span class="comment"># True</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>Slicing &amp; f-strings</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">s = <span class="str">"Python"</span>
+s[<span class="num">0</span>]      <span class="comment"># 'P'</span>
+s[-<span class="num">1</span>]     <span class="comment"># 'n'</span>
+s[<span class="num">0</span>:<span class="num">3</span>]    <span class="comment"># 'Pyt'</span>
+s[::<span class="num">-1</span>]   <span class="comment"># 'nohtyP' (reverse)</span>
+
+name = <span class="str">"Manas"</span>
+<span class="fn">print</span>(<span class="str">f"Hello {name}!"</span>)</pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>Escape Sequences</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="str">\n</span>  <span class="comment"># newline</span>
+<span class="str">\t</span>  <span class="comment"># tab</span>
+<span class="str">\\</span>  <span class="comment"># backslash</span>
+<span class="str">\'</span>  <span class="comment"># single quote</span>
+<span class="str">\"</span>  <span class="comment"># double quote</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="lists">
+        <h2>Lists</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>List Operations</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">nums = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+nums.<span class="fn">append</span>(<span class="num">4</span>)    <span class="comment"># [1,2,3,4]</span>
+nums.<span class="fn">insert</span>(<span class="num">0</span>, <span class="num">0</span>) <span class="comment"># [0,1,2,3,4]</span>
+nums.<span class="fn">remove</span>(<span class="num">2</span>)    <span class="comment"># removes first 2</span>
+nums.<span class="fn">pop</span>()        <span class="comment"># removes last</span>
+nums.<span class="fn">sort</span>()       <span class="comment"># sorts in place</span>
+<span class="fn">len</span>(nums)         <span class="comment"># length</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>List Comprehension</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">squares = [x**<span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>)]
+evens = [x <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">20</span>)
+         <span class="kw">if</span> x % <span class="num">2</span> == <span class="num">0</span>]</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="dicts">
+        <h2>Dictionaries</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Dict Operations</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">person = {<span class="str">"name"</span>: <span class="str">"Manas"</span>, <span class="str">"age"</span>: <span class="num">15</span>}
+person[<span class="str">"city"</span>] = <span class="str">"Delhi"</span>
+person.<span class="fn">get</span>(<span class="str">"name"</span>)       <span class="comment"># "Manas"</span>
+person.<span class="fn">keys</span>()            <span class="comment"># dict_keys</span>
+person.<span class="fn">values</span>()          <span class="comment"># dict_values</span>
+person.<span class="fn">items</span>()           <span class="comment"># key-value pairs</span>
+<span class="kw">del</span> person[<span class="str">"age"</span>]</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="conditionals">
+        <h2>Conditionals</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>if / elif / else</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">score = <span class="num">85</span>
+<span class="kw">if</span> score >= <span class="num">90</span>:
+    <span class="fn">print</span>(<span class="str">"A grade"</span>)
+<span class="kw">elif</span> score >= <span class="num">75</span>:
+    <span class="fn">print</span>(<span class="str">"B grade"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Try harder"</span>)</pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>Ternary</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">x = <span class="num">10</span>
+label = <span class="str">"even"</span> <span class="kw">if</span> x%<span class="num">2</span>==<span class="num">0</span> <span class="kw">else</span> <span class="str">"odd"</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="loops">
+        <h2>Loops</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>for Loop</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="fn">print</span>(i)
+
+fruits = [<span class="str">"apple"</span>, <span class="str">"banana"</span>]
+<span class="kw">for</span> fruit <span class="kw">in</span> fruits:
+    <span class="fn">print</span>(fruit)
+
+<span class="kw">for</span> i, v <span class="kw">in</span> <span class="fn">enumerate</span>(fruits):
+    <span class="fn">print</span>(i, v)</pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>while Loop</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">count = <span class="num">0</span>
+<span class="kw">while</span> count < <span class="num">5</span>:
+    <span class="fn">print</span>(count)
+    count += <span class="num">1</span>
+
+<span class="comment"># break and continue</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>):
+    <span class="kw">if</span> i == <span class="num">5</span>: <span class="kw">break</span>
+    <span class="kw">if</span> i % <span class="num">2</span>: <span class="kw">continue</span>
+    <span class="fn">print</span>(i)</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="functions">
+        <h2>Functions</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>def / return</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="kw">def</span> <span class="fn">greet</span>(name, greeting=<span class="str">"Hello"</span>):
+    <span class="kw">return</span> <span class="str">f"{greeting}, {name}!"</span>
+
+<span class="fn">greet</span>(<span class="str">"Manas"</span>)
+<span class="fn">greet</span>(<span class="str">"Manas"</span>, <span class="str">"Hi"</span>)</pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>Lambda / *args / **kwargs</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">double = <span class="kw">lambda</span> x: x * <span class="num">2</span>
+
+<span class="kw">def</span> <span class="fn">add_all</span>(*args):
+    <span class="kw">return</span> <span class="fn">sum</span>(args)
+
+<span class="kw">def</span> <span class="fn">info</span>(**kwargs):
+    <span class="kw">for</span> k, v <span class="kw">in</span> kwargs.<span class="fn">items</span>():
+        <span class="fn">print</span>(k, v)</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="classes">
+        <h2>Classes (OOP)</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Class Definition</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="kw">class</span> <span class="fn">Person</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, age):
+        self.name = name
+        self.age = age
+
+    <span class="kw">def</span> <span class="fn">greet</span>(self):
+        <span class="kw">return</span> <span class="str">f"Hi, I'm {self.name}"</span>
+
+p = <span class="fn">Person</span>(<span class="str">"Manas"</span>, <span class="num">15</span>)
+<span class="fn">print</span>(p.<span class="fn">greet</span>())</pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>Inheritance</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="kw">class</span> <span class="fn">Student</span>(<span class="fn">Person</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, age, grade):
+        <span class="fn">super</span>().__init__(name, age)
+        self.grade = grade</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="exceptions">
+        <h2>Exceptions</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>try / except</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="kw">try</span>:
+    result = <span class="num">10</span> / <span class="num">0</span>
+<span class="kw">except</span> ZeroDivisionError:
+    <span class="fn">print</span>(<span class="str">"Cannot divide by zero"</span>)
+<span class="kw">except</span> Exception <span class="kw">as</span> e:
+    <span class="fn">print</span>(e)
+<span class="kw">finally</span>:
+    <span class="fn">print</span>(<span class="str">"Always runs"</span>)</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="files">
+        <h2>File I/O</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Read / Write Files</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="comment"># Write</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"file.txt"</span>, <span class="str">"w"</span>) <span class="kw">as</span> f:
+    f.<span class="fn">write</span>(<span class="str">"Hello!\n"</span>)
+
+<span class="comment"># Read</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"file.txt"</span>, <span class="str">"r"</span>) <span class="kw">as</span> f:
+    content = f.<span class="fn">read</span>()
+    lines = f.<span class="fn">readlines</span>()</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="modules">
+        <h2>Modules</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Imports</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="kw">import</span> math
+<span class="fn">math</span>.sqrt(<span class="num">16</span>)   <span class="comment"># 4.0</span>
+
+<span class="kw">from</span> random <span class="kw">import</span> randint
+<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">10</span>)
+
+<span class="kw">import</span> os
+os.getcwd()
+
+<span class="kw">import</span> datetime
+datetime.date.today()</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+    </div>
+  </footer>
+
+  <script>
+    function copyCode(btn) {
+      const pre = btn.parentElement;
+      const text = pre.innerText.replace(/^copy\n|^copied!\n/, '');
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'copied!'; btn.style.color = '#a6e3a1';
+        setTimeout(() => { btn.textContent = 'copy'; btn.style.color = ''; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

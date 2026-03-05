@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Coding articles and cheat sheets — HTML, CSS, Python, JavaScript and more. By Manas Gupta.">
+  <meta name="keywords" content="coding blog, programming articles, html cheatsheet, css cheatsheet, python cheatsheet">
+  <title>Coding Capsules — Blog by Manas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f3; --surface: #fff; --border: #e8e5e0;
+      --accent: #ff6b35; --accent-light: #fff3ee;
+      --text-primary: #1a1816; --text-secondary: #6b6560; --text-muted: #9e9892;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; }
+
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 960px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--text-primary); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 4px; align-items: center; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 12px; border-radius: 8px; transition: background 0.2s, color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { background: var(--bg); color: var(--text-primary); }
+    .btn-login { background: var(--accent) !important; color: white !important; padding: 7px 16px !important; border-radius: 8px !important; }
+    .btn-login:hover { background: #e85520 !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; display: block; }
+
+    .page-header { max-width: 960px; margin: 48px auto 32px; padding: 0 20px; }
+    .page-header h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 800; letter-spacing: -0.8px; margin-bottom: 8px; }
+    .page-header p { color: var(--text-secondary); font-size: 1rem; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+
+    .blog-list { display: flex; flex-direction: column; gap: 12px; }
+    .blog-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .blog-item:hover { transform: translateX(4px); box-shadow: 0 4px 18px rgba(0,0,0,0.08); border-color: var(--accent); }
+    .blog-item-left { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
+    .blog-icon { width: 42px; height: 42px; background: var(--accent-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .blog-text h2 { font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .blog-text p { color: var(--text-secondary); font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .blog-tag { font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: var(--accent-light); color: var(--accent); white-space: nowrap; flex-shrink: 0; }
+    .blog-arrow { color: var(--text-muted); font-size: 1.1rem; flex-shrink: 0; transition: color 0.2s; }
+    .blog-item:hover .blog-arrow { color: var(--accent); }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); }
+    .footer-inner { max-width: 960px; margin: 0 auto; padding: 24px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-inner p { color: var(--text-secondary); font-size: 0.88rem; }
+    .footer-inner strong { color: var(--text-primary); }
+    .social-links { display: flex; gap: 8px; }
+    .social-links a { width: 36px; height: 36px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; text-decoration: none; color: var(--text-secondary); transition: border-color 0.2s, background 0.2s, color 0.2s; }
+    .social-links a:hover { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+
+    @media (max-width: 620px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; gap: 4px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .blog-text h2 { white-space: normal; }
+      .blog-text p { display: none; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="indexByM.html" class="nav-logo">Code<span>ByM</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="blog.html" class="active">Blog</a>
+        <a href="Video_TotutorialsByM.html">Tutorials</a>
+        <a href="Contact_me_ByM.html">Contact</a>
+        <a href="Login.html" class="btn-login">Login</a>
+      </div>
+      <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <h1>Coding Capsules</h1>
+    <p>Cheat sheets and articles to sharpen your programming skills</p>
+  </div>
+
+  <main>
+    <div class="blog-list">
+      <a href="Html_CheatSheet.html" class="blog-item">
+        <div class="blog-item-left">
+          <div class="blog-icon">🌐</div>
+          <div class="blog-text">
+            <h2>HTML Cheatsheet</h2>
+            <p>A complete reference for HTML tags, structure, and elements</p>
+          </div>
+        </div>
+        <span class="blog-tag">HTML</span>
+        <span class="blog-arrow">→</span>
+      </a>
+
+      <a href="Css_CheatSheet.html" class="blog-item">
+        <div class="blog-item-left">
+          <div class="blog-icon">🎨</div>
+          <div class="blog-text">
+            <h2>CSS Cheatsheet</h2>
+            <p>Fonts, backgrounds, borders, flexbox, grid and more</p>
+          </div>
+        </div>
+        <span class="blog-tag">CSS</span>
+        <span class="blog-arrow">→</span>
+      </a>
+
+      <a href="Python_Cheetsheet.html" class="blog-item">
+        <div class="blog-item-left">
+          <div class="blog-icon">🐍</div>
+          <div class="blog-text">
+            <h2>Python Cheatsheet</h2>
+            <p>Basics, strings, lists, loops, functions, and file I/O</p>
+          </div>
+        </div>
+        <span class="blog-tag">Python</span>
+        <span class="blog-arrow">→</span>
+      </a>
+
+      <a href="JavaScript CheatSheet.html" class="blog-item">
+        <div class="blog-item-left">
+          <div class="blog-icon">⚡</div>
+          <div class="blog-text">
+            <h2>JavaScript Cheatsheet</h2>
+            <p>Variables, functions, DOM manipulation, and ES6+ features</p>
+          </div>
+        </div>
+        <span class="blog-tag">JS</span>
+        <span class="blog-arrow">→</span>
+      </a>
+
+      <a href="C CheatSheet.html" class="blog-item">
+        <div class="blog-item-left">
+          <div class="blog-icon">🔵</div>
+          <div class="blog-text">
+            <h2>C Language Cheatsheet</h2>
+            <p>Syntax, pointers, memory management, and standard library</p>
+          </div>
+        </div>
+        <span class="blog-tag">C</span>
+        <span class="blog-arrow">→</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+    
+      <div class="social-links">
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter">𝕏</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook">f</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram">◎</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const items = document.querySelectorAll('.blog-item');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateX(0)'; } });
+    }, { threshold: 0.05 });
+    items.forEach((item, i) => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateX(-12px)';
+      item.style.transition = `opacity 0.35s ease ${i * 0.07}s, transform 0.35s ease ${i * 0.07}s, box-shadow 0.2s, border-color 0.2s`;
+      obs.observe(item);
+    });
+  </script>
+</body>
+</html>

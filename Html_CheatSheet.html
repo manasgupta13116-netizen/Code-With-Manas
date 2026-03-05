@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML Cheatsheet — a complete reference for HTML tags and structure. By Manas Gupta.">
+  <meta name="keywords" content="html cheatsheet, html tags, html reference">
+  <title>HTML Cheatsheet — CodeByM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f3; --surface: #fff; --border: #e8e5e0;
+      --accent: #ff6b35; --accent-light: #fff3ee;
+      --text-primary: #1a1816; --text-secondary: #6b6560; --text-muted: #9e9892;
+      --code-bg: #1e1e2e; --code-text: #cdd6f4;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; }
+
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--text-primary); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 4px; align-items: center; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 12px; border-radius: 8px; transition: background 0.2s, color 0.2s; }
+    .nav-links a:hover { background: var(--bg); color: var(--text-primary); }
+    .btn-back { border: 1.5px solid var(--border) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; display: block; }
+
+    .layout { max-width: 1100px; margin: 0 auto; padding: 40px 20px 60px; display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
+
+    /* SIDEBAR */
+    .sidebar { position: sticky; top: 80px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .sidebar h4 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 12px; }
+    .sidebar nav a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; padding: 5px 8px; border-radius: 7px; transition: background 0.15s, color 0.15s; }
+    .sidebar nav a:hover { background: var(--accent-light); color: var(--accent); }
+
+    /* CONTENT */
+    .content { min-width: 0; }
+    .cheat-header { margin-bottom: 32px; }
+    .cheat-header h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -0.8px; margin-bottom: 8px; }
+    .cheat-header p { color: var(--text-secondary); }
+    .lang-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-light); color: var(--accent); font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; margin-bottom: 12px; }
+
+    .section { margin-bottom: 40px; scroll-margin-top: 80px; }
+    .section h2 { font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; padding-bottom: 10px; border-bottom: 1.5px solid var(--border); }
+    .section > p { color: var(--text-secondary); font-size: 0.9rem; margin: 8px 0 14px; }
+
+    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .item { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color 0.2s; }
+    .item:hover { border-color: var(--accent); }
+    .item-header { padding: 10px 14px 0; }
+    .item-header h3 { font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); }
+    .item-header p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    pre { background: var(--code-bg); color: var(--code-text); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.6; padding: 12px 14px; margin-top: 8px; overflow-x: auto; border-radius: 0 0 8px 8px; }
+    .tag { color: #f38ba8; }
+    .attr { color: #89dceb; }
+    .val { color: #a6e3a1; }
+    .comment { color: #6c7086; font-style: italic; }
+    .copy-btn { float: right; background: rgba(255,255,255,0.08); border: none; color: #585b70; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-family: inherit; transition: background 0.2s, color 0.2s; margin-top: -2px; }
+    .copy-btn:hover { background: rgba(255,255,255,0.15); color: var(--code-text); }
+
+    footer { background: var(--surface); border-top: 1px solid var(--border); }
+    .footer-inner { max-width: 960px; margin: 0 auto; padding: 24px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-inner p { color: var(--text-secondary); font-size: 0.88rem; }
+    .footer-inner strong { color: var(--text-primary); }
+
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; gap: 4px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="indexByM.html" class="nav-logo">Code<span>ByM</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="blog.html" class="btn-back">← Blog</a>
+        <a href="Video_TotutorialsByM.html">Tutorials</a>
+        <a href="Contact_me_ByM.html">Contact</a>
+      </div>
+      <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h4>Contents</h4>
+      <nav>
+        <a href="#structure">Structure</a>
+        <a href="#headings">Headings</a>
+        <a href="#containers">Containers</a>
+        <a href="#text">Text Formatting</a>
+        <a href="#lists">Lists</a>
+        <a href="#links">Links & Images</a>
+        <a href="#tables">Tables</a>
+        <a href="#forms">Forms</a>
+        <a href="#semantic">Semantic HTML</a>
+        <a href="#media">Media</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <div class="cheat-header">
+        <div class="lang-badge">🌐 HTML</div>
+        <h1>HTML Cheatsheet</h1>
+        <p>A complete quick-reference for HTML tags, structure, and elements.</p>
+      </div>
+
+      <div class="section" id="structure">
+        <h2>Structure</h2>
+        <p>The basic template every HTML document starts with.</p>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Boilerplate</h3><p>Standard HTML5 document structure</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span>
+        <span class="attr">content</span>=<span class="val">"width=device-width"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Page Title<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+  <span class="comment">&lt;!-- Content here --&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>Meta Tags</h3><p>Common meta tags for head</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"description"</span>
+      <span class="attr">content</span>=<span class="val">"..."</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"keywords"</span>
+      <span class="attr">content</span>=<span class="val">"..."</span><span class="tag">&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span>
+      <span class="attr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="headings">
+        <h2>Headings</h2>
+        <p>Six levels of headings, H1 (largest) to H6 (smallest).</p>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>All Headings</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;h1&gt;</span>Heading 1<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;h2&gt;</span>Heading 2<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;h3&gt;</span>Heading 3<span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;h4&gt;</span>Heading 4<span class="tag">&lt;/h4&gt;</span>
+<span class="tag">&lt;h5&gt;</span>Heading 5<span class="tag">&lt;/h5&gt;</span>
+<span class="tag">&lt;h6&gt;</span>Heading 6<span class="tag">&lt;/h6&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="containers">
+        <h2>Containers</h2>
+        <p>Tags for grouping and containing other elements.</p>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>&lt;div&gt;</h3><p>Block-level container</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;div&gt;</span> Block container <span class="tag">&lt;/div&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>&lt;span&gt;</h3><p>Inline container</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;span&gt;</span> Inline text <span class="tag">&lt;/span&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>&lt;p&gt;</h3><p>Paragraph</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;p&gt;</span>This is a paragraph.<span class="tag">&lt;/p&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>&lt;pre&gt; &amp; &lt;code&gt;</h3><p>Preformatted / code text</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;pre&gt;&lt;code&gt;</span>
+  print("Hello")
+<span class="tag">&lt;/code&gt;&lt;/pre&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="text">
+        <h2>Text Formatting</h2>
+        <p>Tags for styling and emphasizing text.</p>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>&lt;b&gt; / &lt;strong&gt;</h3><p>Bold / Important</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;b&gt;</span>Bold text<span class="tag">&lt;/b&gt;</span>
+<span class="tag">&lt;strong&gt;</span>Important text<span class="tag">&lt;/strong&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>&lt;i&gt; / &lt;em&gt;</h3><p>Italic / Emphasis</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;i&gt;</span>Italic text<span class="tag">&lt;/i&gt;</span>
+<span class="tag">&lt;em&gt;</span>Emphasized text<span class="tag">&lt;/em&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>&lt;sub&gt; / &lt;sup&gt;</h3><p>Subscript / Superscript</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button">H<span class="tag">&lt;sub&gt;</span>2<span class="tag">&lt;/sub&gt;</span>O
+x<span class="tag">&lt;sup&gt;</span>2<span class="tag">&lt;/sup&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>&lt;mark&gt; / &lt;del&gt;</h3><p>Highlight / Strikethrough</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;mark&gt;</span>Highlighted<span class="tag">&lt;/mark&gt;</span>
+<span class="tag">&lt;del&gt;</span>Deleted text<span class="tag">&lt;/del&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="lists">
+        <h2>Lists</h2>
+        <p>Ordered, unordered, and description lists.</p>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Ordered List</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;ol&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Item 1<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Item 2<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Item 3<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>Unordered List</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Apple<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Banana<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Cherry<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="links">
+        <h2>Links &amp; Images</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>&lt;a&gt; Anchor</h3><p>Hyperlink</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"https://example.com"</span>
+   <span class="attr">target</span>=<span class="val">"_blank"</span><span class="tag">&gt;</span>
+  Click here
+<span class="tag">&lt;/a&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>&lt;img&gt; Image</h3><p>Embed an image</p></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;img</span>
+  <span class="attr">src</span>=<span class="val">"image.jpg"</span>
+  <span class="attr">alt</span>=<span class="val">"Description"</span>
+  <span class="attr">width</span>=<span class="val">"300"</span>
+<span class="tag">&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="tables">
+        <h2>Tables</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Basic Table</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Name<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Age<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Manas<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>15<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="forms">
+        <h2>Forms</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Basic Form</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="val">"/submit"</span>
+      <span class="attr">method</span>=<span class="val">"post"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span>
+         <span class="attr">name</span>=<span class="val">"name"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span>
+         <span class="attr">name</span>=<span class="val">"email"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>
+    Submit
+  <span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/form&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>Input Types</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"password"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"number"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"checkbox"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"radio"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;textarea&gt;&lt;/textarea&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="semantic">
+        <h2>Semantic HTML</h2>
+        <p>Tags that give meaning to the structure of a page.</p>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Page Structure</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button><span class="tag">&lt;header&gt;</span>...<span class="tag">&lt;/header&gt;</span>
+<span class="tag">&lt;nav&gt;</span>...<span class="tag">&lt;/nav&gt;</span>
+<span class="tag">&lt;main&gt;</span>...<span class="tag">&lt;/main&gt;</span>
+<span class="tag">&lt;article&gt;</span>...<span class="tag">&lt;/article&gt;</span>
+<span class="tag">&lt;section&gt;</span>...<span class="tag">&lt;/section&gt;</span>
+<span class="tag">&lt;aside&gt;</span>...<span class="tag">&lt;/aside&gt;</span>
+<span class="tag">&lt;footer&gt;</span>...<span class="tag">&lt;/footer&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="media">
+        <h2>Media</h2>
+        <div class="items-grid">
+          <div class="item">
+            <div class="item-header"><h3>Video</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="tag">&lt;video</span> <span class="attr">controls</span> <span class="attr">width</span>=<span class="val">"400"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="val">"video.mp4"</span>
+          <span class="attr">type</span>=<span class="val">"video/mp4"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/video&gt;</span></pre>
+          </div>
+          <div class="item">
+            <div class="item-header"><h3>iFrame</h3></div>
+            <pre><button class="copy-btn" onclick="copyCode(this)">copy</button"><span class="tag">&lt;iframe</span>
+  <span class="attr">src</span>=<span class="val">"https://example.com"</span>
+  <span class="attr">width</span>=<span class="val">"600"</span>
+  <span class="attr">height</span>=<span class="val">"400"</span>
+<span class="tag">&gt;&lt;/iframe&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+    </div>
+  </footer>
+
+  <script>
+    function copyCode(btn) {
+      const pre = btn.parentElement;
+      const text = pre.innerText.replace('copy\n', '').replace('copied!\n', '');
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'copied!'; btn.style.color = '#a6e3a1';
+        setTimeout(() => { btn.textContent = 'copy'; btn.style.color = ''; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
